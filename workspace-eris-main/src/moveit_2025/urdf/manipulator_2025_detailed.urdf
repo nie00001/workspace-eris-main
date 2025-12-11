@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="manipulator_2025">
+    <link name="base_link">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+    </link>
+
+    <link name="linear_rail">
+        <visual>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>  
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/linear_rail_lowpoly.obj" scale="1. 1. 1."/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>  
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/linear_rail_lowpoly.obj" scale="1. 1. 1."/> <!-- Use the same dimensions as the visual -->
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="arm_base">
+        <visual>
+            <origin xyz="0.001 0 -0.09710" rpy="0.0 0.0 0.0"/>  
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/arm_base_lowpoly.obj" scale="1. 1. 1."/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.001 0 -0.09710" rpy="0.0 0.0 0.0"/>  
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/arm_base_lowpoly.obj" scale="1. 1. 1."/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="lower_arm">
+        <visual>
+            <origin xyz="0.001 0 -0.09710" rpy="0.0 0.0 0.0"/>  
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/lower_arm.obj" scale="1. 1. 1."/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.001 0 -0.09710" rpy="0.0 0.0 0.0"/>  
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/lower_arm.obj" scale="1. 1. 1."/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="upper_arm">
+        <visual>
+            <origin xyz="0.05282 0 -0.53102" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/upper_arm_lowpoly.obj" scale="1. 1. 1."/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.05282 0 -0.53102" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/upper_arm_lowpoly.obj" scale="1. 1. 1."/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="pitch_control">
+        <visual>
+            <origin xyz="0.41474 0.05269 -0.25621" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/pitch_control_lowpoly.obj" scale="1. 1. 1."/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.41474 0.05269 -0.25621" rpy="0.0 0.0 0.0"/>
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/pitch_control_lowpoly.obj" scale="1. 1. 1."/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="claw_rotator">
+        <visual>
+            <origin xyz="0.34539 0 -0.40613" rpy="0 0.440230 0"/>
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/RMD-X6-V3_lowpoly.obj" scale="1. 1. 1."/>
+            </geometry>
+        </visual>
+    </link>
+
+    <link name="end_effector">
+        <visual>
+            <origin xyz="0.34539 0 -0.40613" rpy="0 0.440230 0"/>  
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/end_effector.obj" scale="1. 1. 1."/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.34539 0 -0.40613" rpy="0 0.440230 0"/>
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/end_effector.obj" scale="1. 1. 1."/>
+            </geometry>
+        </collision>
+    </link>
+
+    <link name="mobile_claw">
+        <visual>
+            <origin xyz="0.34539 0 -0.40613" rpy="0 0.440230 0"/>
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/mobile_claw.obj" scale="1. 1. 1."/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0.34539 0 -0.40613" rpy="0 0.440230 0"/>
+            <geometry>
+                <mesh filename="package://moveit_2025/meshes/mobile_claw.obj" scale="1. 1. 1."/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="base_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+        <parent link="base_link" />
+        <child link="linear_rail" />
+        <axis xyz="0 0 0" />
+    </joint>
+
+    <joint name="joint_arm_base" type="prismatic">
+        <parent link="linear_rail"/>
+        <child link="arm_base"/>
+        <origin xyz="-0.001 0 0.09710" rpy="0.0 0.0 0.0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-0.22747" upper="0.162" effort="80" velocity="1.0"/>
+    </joint>
+    
+    <joint name="joint_lower_arm" type="revolute">
+        <parent link="arm_base"/>
+        <child link="lower_arm"/>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-1.451942" upper="1.68965065" effort="80" velocity="1.0"/>
+    </joint>
+
+    <joint name="joint_upper_arm" type="revolute">
+        <parent link="lower_arm"/>
+        <child link="upper_arm"/>
+        <origin xyz="-0.05182 0 0.43392" rpy="0.0 0.0 0.0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-0.914217" upper="2.22737565" effort="50" velocity="1.0"/>
+    </joint>
+
+    <joint name="joint_pitch_control" type="revolute">
+        <parent link="upper_arm"/>
+        <child link="pitch_control"/>
+        <origin xyz="-0.36192 -0.05269 -0.27481" rpy="0.0 0.0 0.0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-2.670917" upper="3.008905" effort="10" velocity="1.0"/>
+    </joint>
+
+    <joint name="joint_claw_rotator" type="revolute">
+        <parent link="pitch_control"/>
+        <child link="claw_rotator"/>
+        <origin xyz="-0.07176 0.05269 -0.03657" rpy="0 -0.440230 0"/>
+        <axis xyz="1 0 0"/>
+        <limit lower="-6.28" upper="6.28" effort="10" velocity="1.0"/>
+    </joint>
+
+    <joint name="joint_end_effector" type="prismatic">
+        <parent link="claw_rotator"/>
+        <child link="end_effector"/>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <axis xyz="0.0 0.0 0.0"/>
+        <limit lower="0" upper="0" effort="10" velocity="1.0"/>
+    </joint>
+
+    <joint name="joint_mobile_claw" type="prismatic">
+        <parent link="end_effector"/>
+        <child link="mobile_claw"/>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+        <axis xyz="0 1 0"/>
+        <limit lower="-0.06809" upper="-0.07276" effort="10" velocity="1.0"/>
+    </joint>
+    
+    <transmission name="JointTrans1">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="joint_arm_base">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="Actuator1">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </actuator>
+    </transmission>
+    <transmission name="JointTrans2">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="joint_lower_arm">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="Actuator2">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </actuator>
+    </transmission>
+    <transmission name="JointTrans3">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="joint_upper_arm">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="Actuator3">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </actuator>
+    </transmission>
+    <transmission name="JointTrans4">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="joint_pitch_control">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="Actuator4">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </actuator>
+    </transmission>
+    <transmission name="JointTrans5">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="joint_claw_rotator">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="Actuator5">
+            <hardwareInterface>hardware_interface/VelocityJointInterface</hardwareInterface>
+        </actuator>
+    </transmission>
+</robot>

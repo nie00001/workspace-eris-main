@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<robot name="simple_cube">
+    <link name="base_link">
+        <origin rpy="0 0 0" xyz="0 0 0" />
+    </link>
+    
+    <link name="cube_link">
+        <!-- Visual properties -->
+        <visual>
+            <geometry>
+                <box size="0.1 0.1 0.1" />  <!-- Cube dimensions (width, height, depth) -->
+            </geometry>
+            <material name="blue">
+                <color rgba="0.0 0.0 1.0 1.0"/>  <!-- Color: blue -->
+            </material>
+        </visual>
+
+        <!-- Collision properties -->
+        <collision>
+            <geometry>
+                <box size="0.1 0.1 0.1" />  <!-- Use the same dimensions as the visual -->
+            </geometry>
+        </collision>
+
+        <!-- Inertial properties -->
+        <inertial>
+            <mass value="1.0"/>                <!-- Mass of the cube -->
+            <inertia ixx="0.01" ixy="0.0" ixz="0.0" 
+                     iyy="0.01" iyz="0.0" 
+                     izz="0.01"/>               <!-- Simple inertia matrix for a cube -->
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </inertial>
+    </link>
+
+    <joint name="fixed_joint" type="prismatic">
+        <parent link="base_link"/>
+        <child link="cube_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <axis xyz="1 1 0" />
+    </joint>
+</robot>

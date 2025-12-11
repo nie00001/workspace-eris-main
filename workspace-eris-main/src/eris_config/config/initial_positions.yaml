@@ -1,0 +1,9 @@
+# Default initial positions for manipulator_2025's ros2_control fake system
+
+initial_positions:
+  joint_arm_base: -0.227
+  joint_claw_rotator: -1.902408885
+  joint_lower_arm: 1.692969374
+  joint_mobile_claw: 0
+  joint_pitch_control: 2.14675498
+  joint_upper_arm: -0.820304748

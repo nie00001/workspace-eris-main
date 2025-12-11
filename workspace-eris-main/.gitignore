@@ -1,0 +1,7 @@
+.vscode/settings.json
+__pycache__/
+*.zip
+build/
+install/
+log/
+moveit_2025.egg-info/

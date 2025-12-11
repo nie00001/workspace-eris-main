@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="manipulator_2025">
+  <!-- Base Link -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.2 0.2 0.1"/> <!-- A cube representing the base -->
+      </geometry>
+    </visual>
+    <collision>
+        <geometry>
+          <box size="0.2 0.2 0.1"/> <!-- A cube representing the base -->
+        </geometry>
+    </collision>
+  </link>
+
+  <!-- Linear Rail -->
+  <link name="linear_rail">
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry>
+        <box size="1 0.1 0.1"/> <!-- A rectangular box for the linear rail -->
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="1 0.1 0.1"/> <!-- A rectangular box for the linear rail -->
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Arm Base -->
+  <link name="arm_base">
+    <visual>
+      <origin xyz="0 0 0.05" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.1"/> <!-- A cylinder for the arm base -->
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.05" length="0.1"/> <!-- A cylinder for the arm base -->
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Lower Arm -->
+  <link name="lower_arm">
+    <visual>
+      <origin xyz="0 0 0.31696" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.43392"/> <!-- A cylinder representing the lower arm -->
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.04" length="0.43392"/> <!-- A cylinder representing the lower arm -->
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Upper Arm -->
+  <link name="upper_arm">
+    <visual>
+      <origin xyz="0 0 0.228065" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.45613"/> <!-- A cylinder representing the upper arm -->
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.04" length="0.45613"/> <!-- A cylinder representing the upper arm -->
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="pitch_control">
+    <visual>
+      <origin xyz="0 0 0.026755" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.05" length="0.05351"/> <!-- A cylinder representing the pitch_control -->
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.04" length="0.45613"/> <!-- A cylinder representing the upper arm -->
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="claw_rotator">
+    <visual>
+      <origin xyz="0 0 0.026755" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.0395" length="0.028"/> <!-- A cylinder representing the pitch_control -->
+      </geometry>
+    </visual>
+  </link>
+
+    <link name="end_effector">
+      <visual>
+        <origin xyz="0 0 0.026755" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.0395" length="0.028"/> <!-- A cylinder representing the pitch_control -->
+        </geometry>
+      </visual>
+    </link>
+
+    <link name="mobile_claw">
+      <visual>
+        <origin xyz="0 0 0.026755" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.0395" length="0.028"/> <!-- A cylinder representing the pitch_control -->
+        </geometry>
+      </visual>
+    </link>
+
+  <!-- Joints -->
+
+  <!-- Base Link to Linear Rail (Fixed Joint) -->
+  <joint name="joint_base_link" type="fixed">
+    <parent link="base_link"/>
+    <child link="linear_rail"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Linear Rail to Arm Base (Prismatic Joint) -->
+  <joint name="joint_arm_base" type="prismatic">
+    <parent link="linear_rail"/>
+    <child link="arm_base"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-.5" upper=".5" effort="10" velocity="1.0"/>
+  </joint>
+
+  <!-- Arm Base to Lower Arm (Revolute Joint) -->
+  <joint name="joint_lower_arm" type="revolute">
+    <parent link="arm_base"/>
+    <child link="lower_arm"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="1.57" effort="10" velocity="1.0"/>
+  </joint>
+
+  <!-- Lower Arm to Upper Arm (Revolute Joint) -->
+  <joint name="joint_upper_arm" type="revolute">
+    <parent link="lower_arm"/>
+    <child link="upper_arm"/>
+    <origin xyz="0 0 0.55613" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="0" upper="1.57" effort="10" velocity="1.0"/>
+  </joint>
+
+  <!-- Upper Arm to pitch_control (Revolute Joint) -->
+  <joint name="joint_pitch_control" type="revolute">
+    <parent link="upper_arm"/>
+    <child link="pitch_control"/>
+    <origin xyz="0 0 0.55613" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1.0"/>
+  </joint>
+</robot>
